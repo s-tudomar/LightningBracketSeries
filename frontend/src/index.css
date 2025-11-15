@@ -1,0 +1,415 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+
+    --card: 240 10% 3.9%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 240 10% 3.9%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 263.4 70% 50.4%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+
+    --accent: 240 3.7% 15.9%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 240 4.9% 83.9%;
+
+    --radius: 0.5rem;
+
+    /* Cyberpunk Neon Colors */
+    --neon-blue: 190 100% 50%;
+    --neon-pink: 320 100% 50%;
+    --neon-purple: 270 100% 60%;
+    --neon-green: 120 100% 50%;
+    --neon-cyan: 180 100% 50%;
+    --neon-orange: 30 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    background-color: #0a0a0f;
+    background-image:
+      radial-gradient(circle at 50% 0%, rgba(124, 111, 255, 0.15), transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(255, 0, 128, 0.1), transparent 40%),
+      radial-gradient(circle at 20% 80%, rgba(0, 255, 255, 0.08), transparent 35%),
+      repeating-linear-gradient(0deg,
+        transparent 0,
+        transparent 2px,
+        rgba(124, 111, 255, 0.03) 2px,
+        rgba(124, 111, 255, 0.03) 4px);
+    background-attachment: fixed;
+    position: relative;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+      linear-gradient(90deg, transparent 0, transparent calc(50px - 1px), rgba(124, 111, 255, 0.1) calc(50px - 1px), rgba(124, 111, 255, 0.1) 50px),
+      linear-gradient(0deg, transparent 0, transparent calc(50px - 1px), rgba(124, 111, 255, 0.1) calc(50px - 1px), rgba(124, 111, 255, 0.1) 50px);
+    background-size: 50px 50px;
+    opacity: 0.3;
+    pointer-events: none;
+    z-index: 0;
+  }
+}
+
+/* Cyberpunk Glitch Effect */
+.cyber-glitch {
+  position: relative;
+  display: inline-block;
+}
+
+.cyber-glitch::before,
+.cyber-glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.8;
+}
+
+.cyber-glitch::before {
+  left: 2px;
+  text-shadow: -2px 0 #ff00c1;
+  clip: rect(44px, 450px, 56px, 0);
+  animation: glitch-anim 5s infinite linear alternate-reverse;
+}
+
+.cyber-glitch::after {
+  left: -2px;
+  text-shadow: -2px 0 #00fff9, 2px 2px #ff00c1;
+  clip: rect(44px, 450px, 56px, 0);
+  animation: glitch-anim2 5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+  0% {
+    clip: rect(31px, 9999px, 94px, 0);
+  }
+
+  10% {
+    clip: rect(83px, 9999px, 40px, 0);
+  }
+
+  20% {
+    clip: rect(65px, 9999px, 49px, 0);
+  }
+
+  30% {
+    clip: rect(17px, 9999px, 59px, 0);
+  }
+
+  40% {
+    clip: rect(86px, 9999px, 3px, 0);
+  }
+
+  50% {
+    clip: rect(2px, 9999px, 76px, 0);
+  }
+
+  60% {
+    clip: rect(44px, 9999px, 14px, 0);
+  }
+
+  70% {
+    clip: rect(58px, 9999px, 89px, 0);
+  }
+
+  80% {
+    clip: rect(91px, 9999px, 53px, 0);
+  }
+
+  90% {
+    clip: rect(70px, 9999px, 25px, 0);
+  }
+
+  100% {
+    clip: rect(6px, 9999px, 95px, 0);
+  }
+}
+
+@keyframes glitch-anim2 {
+  0% {
+    clip: rect(65px, 9999px, 100px, 0);
+  }
+
+  10% {
+    clip: rect(52px, 9999px, 74px, 0);
+  }
+
+  20% {
+    clip: rect(79px, 9999px, 85px, 0);
+  }
+
+  30% {
+    clip: rect(2px, 9999px, 67px, 0);
+  }
+
+  40% {
+    clip: rect(46px, 9999px, 29px, 0);
+  }
+
+  50% {
+    clip: rect(11px, 9999px, 88px, 0);
+  }
+
+  60% {
+    clip: rect(35px, 9999px, 16px, 0);
+  }
+
+  70% {
+    clip: rect(96px, 9999px, 42px, 0);
+  }
+
+  80% {
+    clip: rect(20px, 9999px, 61px, 0);
+  }
+
+  90% {
+    clip: rect(73px, 9999px, 8px, 0);
+  }
+
+  100% {
+    clip: rect(57px, 9999px, 94px, 0);
+  }
+}
+
+/* Neon Card Effect */
+.cyber-card {
+  background: linear-gradient(135deg, rgba(10, 10, 30, 0.95) 0%, rgba(20, 20, 40, 0.9) 100%);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(124, 111, 255, 0.3);
+  box-shadow:
+    0 0 30px rgba(124, 111, 255, 0.2),
+    inset 0 0 20px rgba(124, 111, 255, 0.05);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.cyber-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #00fff9, transparent);
+  animation: scan-line 4s linear infinite;
+}
+
+.cyber-card::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent 30%, rgba(124, 111, 255, 0.1) 50%, transparent 70%);
+  transform: rotate(45deg);
+  animation: shine 6s linear infinite;
+  pointer-events: none;
+}
+
+.cyber-card:hover {
+  border-color: rgba(124, 111, 255, 0.6);
+  box-shadow:
+    0 0 40px rgba(124, 111, 255, 0.4),
+    0 0 60px rgba(0, 255, 255, 0.2),
+    inset 0 0 30px rgba(124, 111, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+@keyframes scan-line {
+  0% {
+    left: -100%;
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes shine {
+  0% {
+    transform: translateX(-100%) translateY(-100%) rotate(45deg);
+  }
+
+  100% {
+    transform: translateX(100%) translateY(100%) rotate(45deg);
+  }
+}
+
+/* Holographic Effect */
+.holo-effect {
+  position: relative;
+  background: linear-gradient(135deg,
+      rgba(255, 0, 128, 0.1) 0%,
+      rgba(124, 111, 255, 0.1) 25%,
+      rgba(0, 255, 255, 0.1) 50%,
+      rgba(124, 111, 255, 0.1) 75%,
+      rgba(255, 0, 128, 0.1) 100%);
+  background-size: 200% 200%;
+  animation: holographic 8s ease infinite;
+}
+
+@keyframes holographic {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Neon Text Glow */
+.neon-text {
+  text-shadow:
+    0 0 10px rgba(124, 111, 255, 0.8),
+    0 0 20px rgba(124, 111, 255, 0.6),
+    0 0 30px rgba(124, 111, 255, 0.4),
+    0 0 40px rgba(124, 111, 255, 0.2);
+  animation: neon-flicker 3s linear infinite;
+}
+
+@keyframes neon-flicker {
+
+  0%,
+  19%,
+  21%,
+  23%,
+  25%,
+  54%,
+  56%,
+  100% {
+    text-shadow:
+      0 0 10px rgba(124, 111, 255, 0.8),
+      0 0 20px rgba(124, 111, 255, 0.6),
+      0 0 30px rgba(124, 111, 255, 0.4);
+  }
+
+  20%,
+  24%,
+  55% {
+    text-shadow: none;
+  }
+}
+
+/* Matrix Rain Effect */
+.matrix-rain {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.15;
+}
+
+/* Pulse Animation */
+.pulse-ring {
+  animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.8);
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.7;
+  }
+
+  100% {
+    transform: scale(1.2);
+    opacity: 0;
+  }
+}
+
+/* Electro Border */
+.electro-border {
+  position: relative;
+}
+
+.electro-border::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background: linear-gradient(45deg, #00fff9, #7C6FFF, #ff00c1, #00fff9);
+  background-size: 300% 300%;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: border-flow 3s linear infinite;
+}
+
+@keyframes border-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Clip Path Polygon (for buttons) */
+.clip-polygon {
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
